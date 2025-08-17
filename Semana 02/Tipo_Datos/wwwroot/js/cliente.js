@@ -1,32 +1,29 @@
-﻿console.log("cliente.js cargado correctamente");
-
+﻿console.log("cliente.js cargado")
 $('#modalCliente').on('hidden.bs.modal', function () {
     $(this).find('form').trigger('reset');
 });
-
-
 $(document).ready(function () {
-    console.log("DOM listo, cargando clientes...");
+    console.log("Abriendo lectura DOM")
     cargarTablaClientes();
 
-    // Evento para nuevo cliente - Bootstrap 5 compatible
-    document.getElementById("btnNuevo").addEventListener("click", function () {
-        document.getElementById("formCliente").reset();
-        document.getElementById("clienteId").value = '';
-        document.getElementById("modalTitle").textContent = 'Nuevo Cliente';
-
-        const modal = new bootstrap.Modal(document.getElementById("modalCliente"));
-        modal.show();
+    // Evento para nuevo cliente
+    $('#btnNuevo').click(function () {
+        $('#formCliente')[0].reset();
+        $('#clienteId').val('');
+        $('#modalTitle').text('Nuevo Cliente');
+        $('#modalCliente').modal('show');
     });
 
-    // ...
+    // Evento para guardar (crear/actualizar)
+    $('#btnGuardar').click(function () {
+        guardarCliente();
+    });
 });
 
-
 function cargarTablaClientes() {
-    console.log("Cargando clientes...");
+    console.log("Cargando clientes")
     $.ajax({
-        url: '/Api/ClientesApi/todos', // Cambiado a endpoint que muestra todos
+        url: '/api/ClientesApi/todos', // Cambiado a endpoint que muestra todos
         type: 'GET',
         success: function (clientes) {
             let html = '';
@@ -40,7 +37,7 @@ function cargarTablaClientes() {
                         <td>${cliente.email}</td>
                         <td>
                             <button class="btn btn-outline-success btn-sm" onclick="editarCliente(${cliente.id})">Editar</button>
-                            ${cliente.isDelete? // Cambiado a isDelete
+                            ${cliente.isDelete ? // Cambiado a isDelete
                         `<button class="btn btn-outline-danger btn-sm" onclick="eliminarCliente(${cliente.id})">Eliminar</button>` :
                         '<span class="text-muted">No eliminable</span>'}
                         </td>
