@@ -11,12 +11,11 @@
 using System;
 using System.Reflection;
 
-[assembly: Microsoft.AspNetCore.Identity.UI.UIFrameworkAttribute("Bootstrap5")]
 [assembly: Microsoft.Extensions.Configuration.UserSecrets.UserSecretsIdAttribute("aspnet-MVCASP-4c0a5274-816c-4771-a5f2-a5af0037fafe")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("MVCASP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+47ab507568b3550168a8d65ecf71c0ade9d81910")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b5fdd220cdc144bc30e78758f6267ca22d6e8f70")]
 [assembly: System.Reflection.AssemblyProductAttribute("MVCASP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MVCASP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
